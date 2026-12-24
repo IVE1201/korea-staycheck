@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韓國住宿避雷指南</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, "Noto Sans TC", sans-serif;
+      color: #222;
+      background: #fff;
+    }
+    header {
+      border-bottom: 1px solid #eee;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 19px; letter-spacing: 1px; }
+    nav a { color: #555; text-decoration: none; margin-left: 22px; font-size: 14px; }
+    .hero {
+      text-align: center;
+      padding: 85px 20px 65px;
+      background: #f7f7f7;
+    }
+    .hero h1 { font-size: clamp(28px, 5vw, 46px); margin: 0 0 16px; }
+    .hero p { color: #777; line-height: 1.8; }
+    .search {
+      display: flex;
+      max-width: 580px;
+      margin: 30px auto 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .search input {
+      flex: 1; min-width: 0; padding: 16px;
+      border: 0; outline: 0; font-size: 15px;
+    }
+    button {
+      cursor: pointer; border: 0; background: #222;
+      color: white; padding: 0 23px; font-size: 14px;
+    }
+    main { max-width: 1050px; margin: auto; padding: 55px 22px; }
+    h2 { font-size: 23px; margin-bottom: 24px; }
+    .cities { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 45px; }
+    .city {
+      background: white; color: #333; border: 1px solid #ddd;
+      border-radius: 30px; padding: 10px 20px;
+    }
+    .city.active { background: #222; color: white; }
+    .results {
+      border: 1px solid #eee; border-radius: 10px;
+      padding: 45px 20px; text-align: center; color: #888;
+    }
+    .report {
+      background: #f7f7f7; text-align: center;
+      padding: 55px 20px; margin-top: 60px; border-radius: 12px;
+    }
+    .report p { color: #777; line-height: 1.8; }
+    .report a {
+      display: inline-block; background: #222; color: white;
+      padding: 14px 28px; border-radius: 6px;
+      text-decoration: none; margin-top: 12px;
+    }
+    footer {
+      text-align: center; color: #999; font-size: 12px;
+      padding: 30px; border-top: 1px solid #eee;
+    }
+    @media(max-width:600px) {
+      header { padding: 18px; }
+      nav a { margin-left: 10px; }
+      .hero { padding: 65px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">STAY CHECK.</div>
+  <nav>
+    <a href="#list">住宿查詢</a>
+    <a href="#report">投稿專區</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>韓國住宿避雷指南</h1>
+  <p>網站僅供參考，仍依照實際情況判斷<br>
+  <div class="search">
+    <input id="keyword" type="text" placeholder="搜尋旅館名稱或關鍵字...">
+    <button onclick="searchStay()">搜尋</button>
+  </div>
+</section>
+
+<main>
+  <section id="list">
+    <h2>依照地區查詢</h2>
+    <div class="cities">
+      <button class="city active" onclick="filterCity('全部',this)">全部</button>
+      <button class="city" onclick="filterCity('首爾',this)">首爾</button>
+      <button class="city" onclick="filterCity('釜山',this)">釜山</button>
+      <button class="city" onclick="filterCity('大邱',this)">大邱</button>
+      <button class="city" onclick="filterCity('仁川',this)">仁川</button>
+      <button class="city" onclick="filterCity('濟州島',this)">濟州島</button>
+    </div>
+
+    <h2>住宿回報列表</h2>
+    <div class="results" id="results">
+      目前尚無住宿回報，歡迎分享妳的住宿經驗！
+    </div>
+  </section>
+
+  <section class="report" id="report">
+    <h2>分享妳的住宿經驗</h2>
+    <p>遇過住宿糾紛、房間與照片不符，<br>
+       或是需要注意的事項</p>
+    <a href="#" id="formLink">填寫住宿回報表單</a>
+  </section>
+</main>
+
+<footer>
+  KOREA STAY CHECK © 2026<br>
+  住宿資訊供旅客參考，請以可查證資料為準。
+</footer>
+
+<script>
+  const reports = [];
+  let selectedCity = '全部';
+
+  function filterCity(city, button) {
+    selectedCity = city;
+    document.querySelectorAll('.city').forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+    searchStay();
+  }
+
+  function searchStay() {
+    const keyword = document.getElementById('keyword').value.trim().toLowerCase();
+    const filtered = reports.filter(item => {
+      const matchesCity = selectedCity === '全部' || item.city === selectedCity;
+      const matchesKeyword = (item.name + item.city + item.issue)
+        .toLowerCase().includes(keyword);
+      return matchesCity && matchesKeyword;
+    });
+
+    const container = document.getElementById('results');
+
+    if (filtered.length === 0) {
+      container.textContent = '目前沒有符合條件的住宿回報。';
+      return;
+    }
+
+    container.innerHTML = '';
+    filtered.forEach(item => {
+      const card = document.createElement('div');
+      card.style.cssText = 'text-align:left;padding:18px;border-bottom:1px solid #eee';
+      const title = document.createElement('strong');
+      title.textContent = item.name;
+      const detail = document.createElement('p');
+      detail.textContent = item.city + '｜' + item.issue;
+      card.append(title, detail);
+      container.appendChild(card);
+    });
+  }
+</script>
+
+</body>
+</html>
