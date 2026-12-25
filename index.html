@@ -69,6 +69,64 @@
       text-decoration: none; margin-top: 12px;
     }
     footer {
+      .stay-card {
+  text-align: left;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+  background: white;
+}
+
+.stay-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.stay-info {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.stay-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.stay-links a {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  color: #333;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.stay-links a:hover {
+  background: #222;
+  color: white;
+}
+
+.stay-photo {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.stay-issue {
+  background: #f7f7f7;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 12px;
+  line-height: 1.7;
+  font-size: 14px;
+}
       text-align: center; color: #999; font-size: 12px;
       padding: 30px; border-top: 1px solid #eee;
     }
@@ -135,46 +193,110 @@
   住宿資訊供旅客參考，請以可查證資料為準。
 </footer>
 
-<script>
-  const reports = [];
-  let selectedCity = '全部';
 
-  function filterCity(city, button) {
-    selectedCity = city;
-    document.querySelectorAll('.city').forEach(b => b.classList.remove('active'));
-    button.classList.add('active');
-    searchStay();
+const reports = [
+  {
+    name: "媽媽和爸爸弘大旅館(Mamas and Papas Hongdae Guesthouse)",
+    city: "首爾",
+    district: "弘大區",
+    address: "請填寫韓國當地完整地址",
+    issue: "半夜房門被打開，有安全上的疑慮。",
+    tripUrl: "https://tw.trip.com/hotels/seoul-hotel-detail-686978/mamas-and-papas-hongdae-guesthouse?allianceid=742329&sid=4143017&ppcid=adid-799756348056_akid-dsa-1586594434511_adgid-197672423721&utm_source=google&utm_medium=cpc&utm_campaign=23648289502&gad_source=1&gad_campaignid=23648289502&gbraid=0AAAAABn2eFKQX1R6MPFOg2qCt2SOWkGar&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-4JRBC6o-SkywVjuauoXqMOSCXa6SnzsspY_bDSu_XTIAaJAnoay00aAgV3EALw_wcB",
+address: "서울특별시 마포구 어울마당로 47",
+naverUrl: "https://map.naver.com/p/search/서울특별시%20마포구%20어울마당로%2047",
+    imageUrl: ""
+  }
+];
+
+let selectedCity = '全部';
+
+function filterCity(city, button) {
+  selectedCity = city;
+
+  document.querySelectorAll('.city').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  button.classList.add('active');
+  searchStay();
+}
+
+function searchStay() {
+  const keyword = document
+    .getElementById('keyword')
+    .value.trim().toLowerCase();
+
+  const filtered = reports.filter(item => {
+    const matchesCity =
+      selectedCity === '全部' || item.city === selectedCity;
+
+    const searchable = [
+      item.name,
+      item.city,
+      item.district,
+      item.address,
+      item.issue
+    ].join(' ').toLowerCase();
+
+    return matchesCity && searchable.includes(keyword);
+  });
+
+  const container = document.getElementById('results');
+  container.innerHTML = '';
+
+  if (filtered.length === 0) {
+    container.textContent = '目前沒有符合條件的住宿回報。';
+    return;
   }
 
-  function searchStay() {
-    const keyword = document.getElementById('keyword').value.trim().toLowerCase();
-    const filtered = reports.filter(item => {
-      const matchesCity = selectedCity === '全部' || item.city === selectedCity;
-      const matchesKeyword = (item.name + item.city + item.issue)
-        .toLowerCase().includes(keyword);
-      return matchesCity && matchesKeyword;
-    });
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'stay-card';
 
-    const container = document.getElementById('results');
-
-    if (filtered.length === 0) {
-      container.textContent = '目前沒有符合條件的住宿回報。';
-      return;
+    if (item.imageUrl) {
+      const img = document.createElement('img');
+      img.src = item.imageUrl;
+      img.alt = item.name + ' 建築物外觀';
+      img.className = 'stay-photo';
+      card.appendChild(img);
     }
 
-    container.innerHTML = '';
-    filtered.forEach(item => {
-      const card = document.createElement('div');
-      card.style.cssText = 'text-align:left;padding:18px;border-bottom:1px solid #eee';
-      const title = document.createElement('strong');
-      title.textContent = item.name;
-      const detail = document.createElement('p');
-      detail.textContent = item.city + '｜' + item.issue;
-      card.append(title, detail);
-      container.appendChild(card);
-    });
-  }
-</script>
+    const title = document.createElement('h3');
+    title.textContent = item.name;
+
+    const info = document.createElement('div');
+    info.className = 'stay-info';
+    info.textContent =
+      item.city + '・' + item.district + '｜' + item.address;
+
+    const issue = document.createElement('div');
+    issue.className = 'stay-issue';
+    issue.textContent = item.issue;
+
+    const links = document.createElement('div');
+    links.className = 'stay-links';
+
+    function addLink(url, label) {
+      if (!url) return;
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.textContent = label;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      links.appendChild(a);
+    }
+
+    addLink(item.tripUrl, '查看 Trip.com 訂房資訊');
+    addLink(item.naverUrl, '查看 Naver Map 位置');
+
+    card.append(title, info, issue, links);
+    container.appendChild(card);
+  });
+}
+
+searchStay();
+
 
 </body>
 </html>
