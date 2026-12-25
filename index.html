@@ -136,10 +136,19 @@
       min-width: 0;
     }
 
+    /* 住宿名稱 */
     .stay-card h3 {
-      margin: 0 0 12px;
+      margin: 0 0 4px;
       font-size: 20px;
       color: #222;
+      line-height: 1.5;
+    }
+
+    /* 住宿別名 */
+    .stay-card .alias {
+      font-size: 13px;
+      color: #888;
+      margin: 0 0 12px;
       line-height: 1.5;
     }
 
@@ -397,7 +406,8 @@ const reports = [
   },
 
   {
-    name: "龍斯泰旅舍-新村弘大 (Long stay hostel Sinchon Hongdae)、新村弘大奧帕旅舍 (OPPA Hostel Sinchon Hongdae)",
+    name: "龍斯泰旅舍-新村弘大 (Long stay hostel Sinchon Hongdae)",
+    alias: "新村弘大奧帕旅舍 (OPPA Hostel Sinchon Hongdae)",
     city: "首爾",
     district: "弘大區",
     address: "서울특별시 서대문구 연세로2나길 18-5",
@@ -477,8 +487,10 @@ function searchStay() {
       selectedCity === "全部" ||
       item.city === selectedCity;
 
+    /* 搜尋名稱、別名、地區及住宿資訊 */
     const searchable = [
       item.name,
+      item.alias,
       item.city,
       item.district,
       item.address,
@@ -552,6 +564,22 @@ function searchStay() {
 
     title.textContent = item.name;
 
+    card.appendChild(title);
+
+
+    /* 住宿別名 */
+
+    if (item.alias && item.alias.trim()) {
+
+      const alias = document.createElement("p");
+
+      alias.className = "alias";
+
+      alias.textContent = "別名：" + item.alias;
+
+      card.appendChild(alias);
+    }
+
 
     /* 城市、行政區 */
 
@@ -611,7 +639,6 @@ function searchStay() {
     /* 組合住宿卡片 */
 
     card.append(
-      title,
       location,
       addressLabel,
       address,
