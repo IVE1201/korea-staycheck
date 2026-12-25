@@ -4,15 +4,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>韓國住宿避雷指南</title>
+  <title>STAY CHECK.｜韓國住宿避雷指南</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, "Noto Sans TC", sans-serif;
       color: #222;
       background: #fff;
     }
+
     header {
       border-bottom: 1px solid #eee;
       padding: 22px 7%;
@@ -20,15 +25,36 @@
       justify-content: space-between;
       align-items: center;
     }
-    .logo { font-weight: 800; font-size: 19px; letter-spacing: 1px; }
-    nav a { color: #555; text-decoration: none; margin-left: 22px; font-size: 14px; }
+
+    .logo {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #555;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
     .hero {
       text-align: center;
       padding: 85px 20px 65px;
       background: #f7f7f7;
     }
-    .hero h1 { font-size: clamp(28px, 5vw, 46px); margin: 0 0 16px; }
-    .hero p { color: #777; line-height: 1.8; }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      margin: 0 0 16px;
+    }
+
+    .hero p {
+      color: #777;
+      line-height: 1.8;
+    }
+
     .search {
       display: flex;
       max-width: 580px;
@@ -38,129 +64,222 @@
       border-radius: 8px;
       overflow: hidden;
     }
+
     .search input {
-      flex: 1; min-width: 0; padding: 16px;
-      border: 0; outline: 0; font-size: 15px;
+      flex: 1;
+      min-width: 0;
+      padding: 16px;
+      border: 0;
+      outline: 0;
+      font-size: 15px;
     }
+
     button {
-      cursor: pointer; border: 0; background: #222;
-      color: white; padding: 0 23px; font-size: 14px;
+      cursor: pointer;
+      border: 0;
+      background: #222;
+      color: white;
+      padding: 0 23px;
+      font-size: 14px;
     }
-    main { max-width: 1050px; margin: auto; padding: 55px 22px; }
-    h2 { font-size: 23px; margin-bottom: 24px; }
-    .cities { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 45px; }
+
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 55px 22px;
+    }
+
+    h2 {
+      font-size: 23px;
+      margin-bottom: 24px;
+    }
+
+    .cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 45px;
+    }
+
     .city {
-      background: white; color: #333; border: 1px solid #ddd;
-      border-radius: 30px; padding: 10px 20px;
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      padding: 10px 20px;
     }
-    .city.active { background: #222; color: white; }
+
+    .city.active {
+      background: #222;
+      color: white;
+    }
+
     .results {
-      border: 1px solid #eee; border-radius: 10px;
-      padding: 45px 20px; text-align: center; color: #888;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 25px 20px;
+      text-align: center;
+      color: #888;
     }
+
+    /* 住宿卡片 */
+
+    .stay-card {
+      text-align: left;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      background: white;
+    }
+
+    .stay-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #222;
+    }
+
+    .stay-info {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .stay-issue {
+      background: #f7f7f7;
+      padding: 14px;
+      border-radius: 6px;
+      margin-top: 14px;
+      line-height: 1.7;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .stay-photo {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stay-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stay-links a {
+      display: inline-block;
+      padding: 10px 16px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      color: #333;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .stay-links a:hover {
+      background: #222;
+      color: white;
+    }
+
     .report {
-      background: #f7f7f7; text-align: center;
-      padding: 55px 20px; margin-top: 60px; border-radius: 12px;
+      background: #f7f7f7;
+      text-align: center;
+      padding: 55px 20px;
+      margin-top: 60px;
+      border-radius: 12px;
     }
-    .report p { color: #777; line-height: 1.8; }
+
+    .report p {
+      color: #777;
+      line-height: 1.8;
+    }
+
     .report a {
-      display: inline-block; background: #222; color: white;
-      padding: 14px 28px; border-radius: 6px;
-      text-decoration: none; margin-top: 12px;
+      display: inline-block;
+      background: #222;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 12px;
     }
+
     footer {
-      .stay-card {
-  text-align: left;
-  border: 1px solid #eee;
-  border-radius: 12px;
-  padding: 22px;
-  margin-bottom: 18px;
-  background: white;
-}
-
-.stay-card h3 {
-  margin: 0 0 10px;
-  font-size: 20px;
-}
-
-.stay-info {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.stay-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.stay-links a {
-  display: inline-block;
-  padding: 10px 16px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  color: #333;
-  text-decoration: none;
-  font-size: 13px;
-}
-
-.stay-links a:hover {
-  background: #222;
-  color: white;
-}
-
-.stay-photo {
-  width: 100%;
-  max-height: 240px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 16px;
-}
-
-.stay-issue {
-  background: #f7f7f7;
-  padding: 12px;
-  border-radius: 6px;
-  margin-top: 12px;
-  line-height: 1.7;
-  font-size: 14px;
-}
-      text-align: center; color: #999; font-size: 12px;
-      padding: 30px; border-top: 1px solid #eee;
+      text-align: center;
+      color: #999;
+      font-size: 12px;
+      padding: 30px;
+      border-top: 1px solid #eee;
+      line-height: 1.8;
     }
+
     @media(max-width:600px) {
-      header { padding: 18px; }
-      nav a { margin-left: 10px; }
-      .hero { padding: 65px 18px; }
+      header {
+        padding: 18px;
+      }
+
+      nav a {
+        margin-left: 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 65px 18px;
+      }
+
+      .stay-card {
+        padding: 16px;
+      }
+
+      .stay-links a {
+        flex: 1 1 auto;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">STAY CHECK.</div>
+
   <nav>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgycf1CyrH8yxO52ZdHm2kuQRxzxdtSW446STG4qvh1M_cpA/viewform"
-   target="_blank">
-   填寫住宿回報表單
-</a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgycf1CyrH8yxO52ZdHm2kuQRxzxdtSW446STG4qvh1M_cpA/viewform"
+       target="_blank"
+       rel="noopener noreferrer">
+      填寫住宿回報表單
+    </a>
   </nav>
 </header>
 
 <section class="hero">
   <h1>韓國住宿避雷指南</h1>
-  <p>網站僅供參考，仍依照實際情況判斷<br>
+  <p>
+    網站僅供參考，仍依照實際情況判斷
+  </p>
+
   <div class="search">
-    <input id="keyword" type="text" placeholder="搜尋旅館名稱或關鍵字...">
+    <input
+      id="keyword"
+      type="text"
+      placeholder="搜尋旅館名稱或關鍵字..."
+      oninput="searchStay()"
+    >
     <button onclick="searchStay()">搜尋</button>
   </div>
 </section>
 
 <main>
+
   <section id="list">
+
     <h2>依照地區查詢</h2>
+
     <div class="cities">
       <button class="city active" onclick="filterCity('全部',this)">全部</button>
       <button class="city" onclick="filterCity('首爾',this)">首爾</button>
@@ -171,21 +290,29 @@
     </div>
 
     <h2>住宿回報列表</h2>
+
     <div class="results" id="results">
       目前尚無住宿回報，歡迎分享妳的住宿經驗！
     </div>
+
   </section>
 
   <section class="report" id="report">
     <h2>分享妳的住宿經驗</h2>
-    <p>遇過住宿糾紛、房間與照片不符，<br>
-       或是需要注意的事項</p>
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfgycf1CyrH8yxO52ZdHm2kuQRxzxdtSW446STG4qvh1M_cpA/viewform"
-   target="_blank"
-   rel="noopener noreferrer">
-   填寫住宿回報表單
-</a>
+
+    <p>
+      遇過住宿糾紛、房間與照片不符，<br>
+      或是需要注意的事項
+    </p>
+
+    <a
+      href="https://docs.google.com/forms/d/e/1FAIpQLSfgycf1CyrH8yxO52ZdHm2kuQRxzxdtSW446STG4qvh1M_cpA/viewform"
+      target="_blank"
+      rel="noopener noreferrer">
+      填寫住宿回報表單
+    </a>
   </section>
+
 </main>
 
 <footer>
@@ -193,42 +320,63 @@
   住宿資訊供旅客參考，請以可查證資料為準。
 </footer>
 
+<script>
+
+/* 住宿資料：新增住宿時，在這裡增加資料 */
 
 const reports = [
   {
-    name: "媽媽和爸爸弘大旅館(Mamas and Papas Hongdae Guesthouse)",
+    name: "媽媽和爸爸弘大旅館 (Mamas and Papas Hongdae Guesthouse)",
     city: "首爾",
-    district: "弘大區",
-    address: "請填寫韓國當地完整地址",
+    district: "麻浦區",
+
+    address: "서울특별시 마포구 어울마당로 47",
+
     issue: "半夜房門被打開，有安全上的疑慮。",
-    tripUrl: "https://tw.trip.com/hotels/seoul-hotel-detail-686978/mamas-and-papas-hongdae-guesthouse?allianceid=742329&sid=4143017&ppcid=adid-799756348056_akid-dsa-1586594434511_adgid-197672423721&utm_source=google&utm_medium=cpc&utm_campaign=23648289502&gad_source=1&gad_campaignid=23648289502&gbraid=0AAAAABn2eFKQX1R6MPFOg2qCt2SOWkGar&gclid=Cj0KCQiAxbjZBhCtARIsAKOx9-4JRBC6o-SkywVjuauoXqMOSCXa6SnzsspY_bDSu_XTIAaJAnoay00aAgV3EALw_wcB",
-address: "서울특별시 마포구 어울마당로 47",
-naverUrl: "https://map.naver.com/p/search/서울특별시%20마포구%20어울마당로%2047",
+
+    tripUrl: "https://tw.trip.com/hotels/seoul-hotel-detail-686978/mamas-and-papas-hongdae-guesthouse",
+
+    agodaUrl: "",
+
+    naverUrl: "https://map.naver.com/p/search/서울특별시%20마포구%20어울마당로%2047",
+
     imageUrl: ""
   }
 ];
 
-let selectedCity = '全部';
+
+/* 城市篩選 */
+
+let selectedCity = "全部";
 
 function filterCity(city, button) {
+
   selectedCity = city;
 
-  document.querySelectorAll('.city').forEach(b => {
-    b.classList.remove('active');
+  document.querySelectorAll(".city").forEach(b => {
+    b.classList.remove("active");
   });
 
-  button.classList.add('active');
+  button.classList.add("active");
+
   searchStay();
 }
 
+
+/* 搜尋及顯示住宿 */
+
 function searchStay() {
+
   const keyword = document
-    .getElementById('keyword')
-    .value.trim().toLowerCase();
+    .getElementById("keyword")
+    .value.trim()
+    .toLowerCase();
 
   const filtered = reports.filter(item => {
+
     const matchesCity =
-      selectedCity === '全部' || item.city === selectedCity;
+      selectedCity === "全部" ||
+      item.city === selectedCity;
 
     const searchable = [
       item.name,
@@ -236,67 +384,116 @@ function searchStay() {
       item.district,
       item.address,
       item.issue
-    ].join(' ').toLowerCase();
+    ].join(" ").toLowerCase();
 
     return matchesCity && searchable.includes(keyword);
   });
 
-  const container = document.getElementById('results');
-  container.innerHTML = '';
+  const container = document.getElementById("results");
+
+  container.innerHTML = "";
 
   if (filtered.length === 0) {
-    container.textContent = '目前沒有符合條件的住宿回報。';
+
+    container.textContent = "目前沒有符合條件的住宿回報。";
+
     return;
   }
 
   filtered.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'stay-card';
+
+    const card = document.createElement("div");
+
+    card.className = "stay-card";
+
+    /* 住宿照片 */
 
     if (item.imageUrl) {
-      const img = document.createElement('img');
+
+      const img = document.createElement("img");
+
       img.src = item.imageUrl;
-      img.alt = item.name + ' 建築物外觀';
-      img.className = 'stay-photo';
+
+      img.alt = item.name + " 建築物外觀";
+
+      img.className = "stay-photo";
+
       card.appendChild(img);
     }
 
-    const title = document.createElement('h3');
+    /* 住宿名稱 */
+
+    const title = document.createElement("h3");
+
     title.textContent = item.name;
 
-    const info = document.createElement('div');
-    info.className = 'stay-info';
-    info.textContent =
-      item.city + '・' + item.district + '｜' + item.address;
+    /* 住宿地址 */
 
-    const issue = document.createElement('div');
-    issue.className = 'stay-issue';
+    const info = document.createElement("div");
+
+    info.className = "stay-info";
+
+    info.textContent =
+      item.city + "・" +
+      item.district + "｜" +
+      item.address;
+
+    /* 避雷資訊 */
+
+    const issue = document.createElement("div");
+
+    issue.className = "stay-issue";
+
     issue.textContent = item.issue;
 
-    const links = document.createElement('div');
-    links.className = 'stay-links';
+    /* 訂房及地圖連結 */
+
+    const links = document.createElement("div");
+
+    links.className = "stay-links";
 
     function addLink(url, label) {
+
       if (!url) return;
 
-      const a = document.createElement('a');
+      const a = document.createElement("a");
+
       a.href = url;
+
       a.textContent = label;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
+
+      a.target = "_blank";
+
+      a.rel = "noopener noreferrer";
+
       links.appendChild(a);
     }
 
-    addLink(item.tripUrl, '查看 Trip.com 訂房資訊');
-    addLink(item.naverUrl, '查看 Naver Map 位置');
+    addLink(item.tripUrl, "查看 Trip.com 訂房資訊");
 
-    card.append(title, info, issue, links);
+    addLink(item.agodaUrl, "查看 Agoda 訂房資訊");
+
+    addLink(item.naverUrl, "查看 Naver Map 位置");
+
+    card.append(
+      title,
+      info,
+      issue,
+      links
+    );
+
     container.appendChild(card);
+
   });
+
 }
+
+
+/* 網頁載入時自動顯示住宿 */
 
 searchStay();
 
+</script>
 
 </body>
 </html>
