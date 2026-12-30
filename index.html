@@ -614,7 +614,12 @@ function searchStay() {
 
     address.textContent = item.address || "尚未提供";
 
-
+    if (item.category === "安全相關回報") {
+  const category = document.createElement("div");
+  category.className = "safety-tag";
+  category.textContent = item.category;
+  card.appendChild(category);
+}
     /* 住宿經驗 */
 
     const issueLabel = document.createElement("div");
