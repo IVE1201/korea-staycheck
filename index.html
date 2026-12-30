@@ -310,6 +310,16 @@
   font-weight: bold;
   margin: 10px 0;
 }
+    .stay-note {
+  background: #edf2f7;
+  color: #475569;
+  padding: 14px;
+  border-radius: 6px;
+  margin-top: 8px;
+  line-height: 1.8;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
     
   </style>
 </head>
@@ -445,29 +455,30 @@ const reports = [
 },
   
   {
-  name: "住宿中文名稱 (英文名稱)",
+  name: "SSH彼得貓酒店(SSH Ikseon Peter Cat Hostel)",
   alias: "",
   city: "首爾",
-  district: "住宿所在地區",
-  address: "韓文住宿地址",
-  issue: "旅客住宿經驗回報內容",
-  tripUrl: "",
+  district: "鐘路區",
+  address: "서울특별시 종로구 돈화문로11나길 59",
+  issue: "未經過住客同意，擅闖房間，有安全疑慮。",
+  tripUrl: "https://www.booking.com/hotel/kr/ssh-igseonjeom-seoul.zh-tw.html?aid=356980&label=gog235jc-10CAsofUIUc3NoLWlnc2Vvbmplb20tc2VvdWxIMFgDaOcBiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBqAIBuAKX5dPZBsACAdICJGZjOWU4N2MzLWQ0YWUtNDIzNi1iM2VjLTViYTc3YjFjZDhhZdgCAeACAQ&sid=a793bb82c86eb60a6ddebe0305212215&dest_id=-716583&dest_type=city&dist=0&group_adults=1&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=1&req_children=0&room1=A&sb_price_type=total&sr_order=popularity&srepoch=1798632098&srpvid=01a1bd55c886b1c7dc589d85daa4a986&type=total&ucfs=1&",
   agodaUrl: "",
   naverUrl: "",
-  reportUrl: "旅客回報的原始文章網址"
+  reportUrl: "https://www.threads.com/@hsiuyu_wu/post/DZSeI85AT-5?xmt=AQG0tJSwlP88ZP5s8K5MfMjhfMCmrG2HrPaRscaaMApI7Q"
 },
   
   {
-  name: "住宿中文名稱 (英文名稱)",
+  name: "Incheon Airport Hue House (Double Room A)",
   alias: "",
-  city: "首爾",
-  district: "住宿所在地區",
-  address: "韓文住宿地址",
+  city: "仁川",
+  district: "永宗區",
+  address: "인천광역시 영종구 모랫말로16번길 13-33, 3층 301호",
   issue: "旅客住宿經驗回報內容",
+  note: "同地址另有其他住宿刊登資訊。",
   tripUrl: "",
   agodaUrl: "",
   naverUrl: "",
-  reportUrl: "旅客回報的原始文章網址"
+  reportUrl: ""
 },
   
 ];
@@ -648,7 +659,18 @@ function searchStay() {
 
     issue.textContent = item.issue || "尚未提供住宿經驗描述";
 
+const noteLabel = document.createElement("div");
+noteLabel.className = "stay-label";
+noteLabel.textContent = "備註";
 
+const note = document.createElement("div");
+note.className = "stay-note";
+note.textContent = item.note || "";
+
+if (!item.note || !item.note.trim()) {
+  noteLabel.style.display = "none";
+  note.style.display = "none";
+}
     /* 訂房及地圖連結 */
 
     const links = document.createElement("div");
@@ -665,14 +687,16 @@ function searchStay() {
 
     /* 組合住宿卡片 */
 
-    card.append(
-      location,
-      addressLabel,
-      address,
-      issueLabel,
-      issue,
-      links
-    );
+   card.append(
+  location,
+  addressLabel,
+  address,
+  issueLabel,
+  issue,
+  noteLabel,
+  note,
+  links
+);
 
     container.appendChild(card);
 
