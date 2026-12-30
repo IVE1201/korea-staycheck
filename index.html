@@ -433,6 +433,7 @@ const reports = [
     alias: "新村弘大奧帕旅舍 (OPPA Hostel Sinchon Hongdae)",
     city: "首爾",
     district: "弘大區",
+    category: "安全相關回報",
     address: "서울특별시 서대문구 연세로2나길 18-5",
     issue: "老闆沒有邊界感，會做出讓人不舒服的舉動。",
     tripUrl: "",
@@ -446,6 +447,7 @@ const reports = [
   alias: "",
   city: "首爾",
   district: "麻浦區",
+  category: "安全相關回報",
   address: "서울특별시 마포구 홍익로5안길 50, 3층",
   issue: "老闆會性騷擾住客，慣犯。",
   tripUrl: "https://tw.trip.com/hotels/seoul-hotel-detail-129483706/eden-guest-house/?allianceid=742329&sid=1621597&ppcid=ckid-_akid-_adgid-6442659179&utm_source=google&utm_medium=cpc&utm_campaign=14426239136&gad_source=1&gad_campaignid=19770261829&gbraid=0AAAAABn2eFLHBriHCrXM2gio7fyvfqqyk&gclid=CjwKCAiA9NLZBhBGEiwAQgKKcu51vEaRYlLMxTaDl1XeIqOMI-nAsugiw1FOSRxIejzcZuWzxJ80zhoCjaMQAvD_BwE",
@@ -459,6 +461,7 @@ const reports = [
   alias: "",
   city: "首爾",
   district: "鐘路區",
+  category: "安全相關回報",
   address: "서울특별시 종로구 돈화문로11나길 59",
   issue: "未經過住客同意，擅闖房間，有安全疑慮。",
   tripUrl: "https://www.booking.com/hotel/kr/ssh-igseonjeom-seoul.zh-tw.html?aid=356980&label=gog235jc-10CAsofUIUc3NoLWlnc2Vvbmplb20tc2VvdWxIMFgDaOcBiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBqAIBuAKX5dPZBsACAdICJGZjOWU4N2MzLWQ0YWUtNDIzNi1iM2VjLTViYTc3YjFjZDhhZdgCAeACAQ&sid=a793bb82c86eb60a6ddebe0305212215&dest_id=-716583&dest_type=city&dist=0&group_adults=1&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=1&req_children=0&room1=A&sb_price_type=total&sr_order=popularity&srepoch=1798632098&srpvid=01a1bd55c886b1c7dc589d85daa4a986&type=total&ucfs=1&",
@@ -471,14 +474,45 @@ const reports = [
   name: "Incheon Airport Hue House (Double Room A)",
   alias: "",
   city: "仁川",
-  district: "永宗區",
+  district: "雲西",
+  category: "安全相關回報",
   address: "인천광역시 영종구 모랫말로16번길 13-33, 3층 301호",
-  issue: "旅客住宿經驗回報內容",
+  issue: "老闆是性騷擾慣犯。",
   note: "原住宿部分訂房頁面疑似已下架。查詢後，同地址及樓層另有 Hue Guesthouse、Unseo Station Share House（운서역 쉐어하우스）等住宿及短期租賃刊登資訊。目前尚未確認是否為同一經營者，請旅客訂房前留意住宿名稱與實際地址。",
   tripUrl: "",
   agodaUrl: "",
   naverUrl: "https://naver.me/xLWnwhsH",
   reportUrl: ""
+},
+  
+{
+  name: "永登浦秀飯店(Hotel Soo)",       // 住宿中文名稱及英文名稱
+  alias: "",      // 住宿別名，沒有則留空
+  city: "首爾",       // 城市：首爾、釜山、仁川等
+  district: "永登浦區",   // 行政區或商圈
+  category: "安全相關回報",   // 安全相關回報，沒有則留空
+  address: "서울특별시 영등포구 영중로4길 29",    // 韓文完整地址
+  issue: "有安全問題，住宿人員處理態度消極。",      // 旅客住宿經驗回報內容
+  note: "",       // 額外備註，例如改名、下架或其他刊登資訊
+  tripUrl: "https://tw.trip.com/hotels/seoul-hotel-detail-38441285/soo-motel/",    // Trip.com 訂房網址
+  agodaUrl: "",   // Agoda 訂房網址
+  naverUrl: "https://naver.me/xCB4FnnJ",   // Naver Map 地圖網址
+  reportUrl: "https://www.google.com/maps/reviews/data=!3m1!4b1!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tWVFNucDZaeTFMWVRkRFpteFJUV2hzU1Y4MFQyYxAB!2m1!1s0x0:0x8b05a0eadcca94fd?hl=zh-TW&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"   // 旅客回報原文網址
+},
+  
+  {
+  name: "OYO霍斯特爾明洞6（OYO Hostel Myeongdong 6）",       // 住宿中文名稱及英文名稱
+  alias: "",      // 住宿別名，沒有則留空
+  city: "首爾",       // 城市：首爾、釜山、仁川等
+  district: "明洞",   // 行政區或商圈
+  category: "安全相關回報",   // 安全相關回報，沒有則留空
+  address: "서울특별시 중구 퇴계로18길 33",    // 韓文完整地址
+  issue: "有安全問題，房間上鎖仍被打開。",      // 旅客住宿經驗回報內容
+  note: "",       // 額外備註，例如改名、下架或其他刊登資訊
+  tripUrl: "https://www.trip.com/hotels/seoul-hotel-detail-123717245/oyo-hostel-myeongdong-6/?utm_source=chatgpt.com",    // Trip.com 訂房網址
+  agodaUrl: "",   // Agoda 訂房網址
+  naverUrl: "https://naver.me/xM5VyKuW",   // Naver Map 地圖網址
+  reportUrl: "https://www.threads.com/@tchiii___/post/DHRPKefTcrJ?xmt=AQG041nGI_XIAVoDQtYx_nGJXBcIF7rzorFtii0x3TeF9IzNyuGaTJFvRcM6nck-vQVc6LXP&slof=1"   // 旅客回報原文網址
 },
   
 ];
