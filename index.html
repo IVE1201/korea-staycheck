@@ -525,27 +525,6 @@ function searchStay() {
     card.className = "stay-card";
 
 
-    /* 住宿照片 */
-
-    if (item.imageUrl && item.imageUrl.trim()) {
-
-      const img = document.createElement("img");
-
-      img.src = item.imageUrl;
-      img.alt = item.name + " 外觀照片";
-      img.className = "stay-photo";
-      img.loading = "lazy";
-
-      img.onerror = function() {
-        const placeholder = document.createElement("div");
-        placeholder.className = "photo-placeholder";
-        placeholder.textContent = "外觀照片暫時無法顯示";
-        img.replaceWith(placeholder);
-      };
-
-      card.appendChild(img);
-
-    } else {
 
       const placeholder = document.createElement("div");
 
