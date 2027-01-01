@@ -380,7 +380,7 @@ nav a:hover {
       oninput="searchStay()"
     >
 
-    <button onclick="searchStay()">搜尋</button>
+<button onclick="searchStay()">搜尋</button>
   </div>
 </section>
 
@@ -397,6 +397,18 @@ nav a:hover {
       <button class="city" onclick="filterCity('大邱',this)">大邱</button>
       <button class="city" onclick="filterCity('仁川',this)">仁川</button>
       <button class="city" onclick="filterCity('濟州島',this)">濟州島</button>
+    </div>
+
+    <h2>依照問題分類查詢</h2>
+
+    <div class="category-filter">
+      <button class="active" onclick="filterCategory('全部',this)">全部</button>
+      <button onclick="filterCategory('安全相關回報',this)">安全相關</button>
+      <button onclick="filterCategory('環境相關回報',this)">環境相關</button>
+      <button onclick="filterCategory('服務相關回報',this)">服務相關</button>
+      <button onclick="filterCategory('訂房相關回報',this)">訂房相關</button>
+      <button onclick="filterCategory('設施相關回報',this)">設施相關</button>
+      <button onclick="filterCategory('其他問題',this)">其他問題</button>
     </div>
 
     <h2>住宿資訊列表</h2>
@@ -555,14 +567,27 @@ const reports = [
 /* =================================
    城市篩選
 ================================= */
-
 let selectedCity = "全部";
+let selectedCategory = "全部";
 
 function filterCity(city, button) {
 
   selectedCity = city;
 
   document.querySelectorAll(".city").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  searchStay();
+}
+
+function filterCategory(category, button) {
+
+  selectedCategory = category;
+
+  document.querySelectorAll(".category-filter button").forEach(b => {
     b.classList.remove("active");
   });
 
@@ -617,6 +642,10 @@ function searchStay() {
     const matchesCity =
       selectedCity === "全部" ||
       item.city === selectedCity;
+    
+    const matchesCategory =
+  selectedCategory === "全部" ||
+  item.category === selectedCategory;
 
     /* 搜尋名稱、別名、地區及住宿資訊 */
     const searchable = [
@@ -628,7 +657,7 @@ function searchStay() {
       item.issue
     ].join(" ").toLowerCase();
 
-    return matchesCity && searchable.includes(keyword);
+   return matchesCity && matchesCategory && searchable.includes(keyword);
   });
 
   const container = document.getElementById("results");
