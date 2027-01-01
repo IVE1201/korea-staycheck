@@ -314,16 +314,54 @@ nav a:hover {
       }
     }
     
-    .safety-tag {
+/* 住宿問題分類標籤 */
+.category-tag {
   display: inline-block;
-  background: #fde8e8;
-  color: #b91c1c;
+  background: #eeeeee;
+  color: #555555;
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 13px;
   font-weight: bold;
   margin: 10px 0;
 }
+
+/* 安全相關：紅色 */
+.category-tag[data-category="安全相關回報"] {
+  background: #fde8e8;
+  color: #b91c1c;
+}
+
+/* 環境相關：綠色 */
+.category-tag[data-category="環境相關回報"] {
+  background: #e7f1e8;
+  color: #39754a;
+}
+
+/* 服務相關：橘色 */
+.category-tag[data-category="服務相關回報"] {
+  background: #fff1df;
+  color: #99651f;
+}
+
+/* 訂房相關：藍色 */
+.category-tag[data-category="訂房相關回報"] {
+  background: #e6eef9;
+  color: #3b639a;
+}
+
+/* 設施相關：紫色 */
+.category-tag[data-category="設施相關回報"] {
+  background: #eee8f7;
+  color: #7854a0;
+}
+
+/* 其他問題：灰色 */
+.category-tag[data-category="其他問題"] {
+  background: #eeeeee;
+  color: #555555;
+}
+    
     .stay-note {
   background: #edf2f7;
   color: #475569;
@@ -767,7 +805,7 @@ function searchStay() {
     const card = document.createElement("article");
 
     card.className = "stay-card";
-
+card.dataset.category = item.category;
 
 
     /* 住宿名稱 */
@@ -818,10 +856,14 @@ function searchStay() {
 
     address.textContent = item.address || "尚未提供";
 
-    if (item.category === "安全相關回報") {
+/* 顯示住宿問題分類標籤 */
+if (item.category && item.category.trim()) {
   const category = document.createElement("div");
-  category.className = "safety-tag";
+
+  category.className = "category-tag";
+  category.dataset.category = item.category;
   category.textContent = item.category;
+
   card.appendChild(category);
 }
     /* 住宿經驗 */
